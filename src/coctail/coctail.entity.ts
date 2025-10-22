@@ -1,20 +1,18 @@
-import {Entity, Column, PrimaryGeneratedColumn} from "typeorm";
-
+import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 @Entity()
 export class Coctail {
-    @PrimaryGeneratedColumn()
-    id: number;
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @Column()
-    name: string;
+  @Column()
+  name: string;
 
-    @Column()
-    cathegory: string;
+  @Column()
+  cathegory: string;
 
-    @Column()
-    instructions: string;
+  @Column()
+  instructions: string;
 
-    @Column()
-    ingredients: [number, Ingredient()]
-
+  @Column()
+  ingredients: { id: number; amount: number }[];
 }
