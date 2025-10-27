@@ -14,6 +14,6 @@ export class Cocktail {
   @Column()
   instructions: string;
 
-  @Column()
-  ingredients: [number, number]; //ingredient id + amount
+  @Column('int', { array: true })
+  ingredients: [ingredient_id: number, amount: number];
 }

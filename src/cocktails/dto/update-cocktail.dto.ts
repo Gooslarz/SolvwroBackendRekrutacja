@@ -1,4 +1,18 @@
-import { PartialType } from '@nestjs/mapped-types';
-import { CreateCocktailDto } from './create-cocktail.dto';
+import { IsNotEmpty, IsString } from 'class-validator';
 
-export class UpdateCocktailDto extends PartialType(CreateCocktailDto) {}
+export class UpdateCocktailDto {
+  @IsString()
+  @IsNotEmpty()
+  name: string;
+
+  @IsString()
+  @IsNotEmpty()
+  category: string;
+
+  @IsString()
+  @IsNotEmpty()
+  instructions: string;
+
+  @IsNotEmpty()
+  ingredients: [number, number];
+}

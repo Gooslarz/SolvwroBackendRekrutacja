@@ -1,26 +1,59 @@
 import { Injectable } from '@nestjs/common';
 import { CreateIngredientDto } from './dto/create-ingredient.dto';
 import { UpdateIngredientDto } from './dto/update-ingredient.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Cocktail } from '../cocktails/entities/cocktail.entity';
+import { Repository } from 'typeorm';
+import { Ingredient } from './entities/ingredient.entity';
+import * as fs from 'node:fs';
 
 @Injectable()
 export class IngredientsService {
-  create(createIngredientDto: CreateIngredientDto) {
-    return 'This action adds a new ingredient';
+  constructor(
+    @InjectRepository(Ingredient)
+    private readonly ingredientRepository: Repository<Ingredient>,
+  ) {}
+
+  async create(createIngredientDto: CreateIngredientDto): Promise<Ingredient> {
+    const ingredient: Ingredient = new Ingredient();
+    ingredient.name = createIngredientDto.name;
+    ingredient.description = createIngredientDto.description;
+    ingredient.isAlcohol = createIngredientDto.isAlcohol;
+    const ingredientImage = fs.readFileSync(createIngredientDto.image);
+    const blob = Buffer.from(ingredientImage).toString('base64');
+    ingredient.image = blob;
+    return await this.ingredientRepository.save(ingredient);
   }
 
-  findAll() {
-    return `This action returns all ingredients`;
+  async findAll(): Promise<Ingredient[]> {
+    return await this.ingredientRepository.find();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} ingredient`;
+  async findOne(id: number): Promise<Ingredient> {
+    const ingredient = await this.ingredientRepository.findOneBy({ id });
+    if (!ingredient) {
+      throw new Error('Ingredient not found');
+    } else {
+      return ingredient;
+    }
   }
 
-  update(id: number, updateIngredientDto: UpdateIngredientDto) {
-    return `This action updates a #${id} ingredient`;
+  async update(
+    id: number,
+    updateIngredientDto: UpdateIngredientDto,
+  ): Promise<Ingredient> {
+    const ingredient: Ingredient = new Ingredient();
+    ingredient.name = updateIngredientDto.name;
+    ingredient.description = updateIngredientDto.description;
+    ingredient.isAlcohol = updateIngredientDto.isAlcohol;
+    const ingredientImage = fs.readFileSync(updateIngredientDto.image);
+    const blob = Buffer.from(ingredientImage).toString('base64');
+    ingredient.image = blob;
+    ingredient.id = id;
+    return await this.ingredientRepository.save(ingredient);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} ingredient`;
+  async remove(id: number) {
+    await this.ingredientRepository.delete(id);
   }
 }

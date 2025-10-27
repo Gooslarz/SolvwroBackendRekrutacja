@@ -1,29 +1,26 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { CoctailModule } from './coctail/coctail.module';
-import { IngredientModule } from './ingredient/ingredient.module';
+
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { ConfigModule } from '@nestjs/config';
 import { CocktailsModule } from './cocktails/cocktails.module';
 import { IngredientsModule } from './ingredients/ingredients.module';
+import { Cocktail } from './cocktails/entities/cocktail.entity';
+import { Ingredient } from './ingredients/entities/ingredient.entity';
 
 @Module({
   imports: [
-    ConfigModule.forRoot(),
-    CoctailModule,
-    IngredientModule,
+    CocktailsModule,
+    IngredientsModule,
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: 'localhost',
       port: 5432,
-      username: 'root',
+      username: 'postgres',
       password: 'root',
       database: 'Cocktails',
-      entities: [],
+      entities: [Cocktail, Ingredient],
     }),
-    CocktailsModule,
-    IngredientsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+} from '@nestjs/common';
 import { CocktailsService } from './cocktails.service';
 import { CreateCocktailDto } from './dto/create-cocktail.dto';
 import { UpdateCocktailDto } from './dto/update-cocktail.dto';
@@ -7,7 +15,7 @@ import { UpdateCocktailDto } from './dto/update-cocktail.dto';
 export class CocktailsController {
   constructor(private readonly cocktailsService: CocktailsService) {}
 
-  @Post()
+  @Post('/create')
   create(@Body() createCocktailDto: CreateCocktailDto) {
     return this.cocktailsService.create(createCocktailDto);
   }
@@ -23,7 +31,10 @@ export class CocktailsController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateCocktailDto: UpdateCocktailDto) {
+  update(
+    @Param('id') id: string,
+    @Body() updateCocktailDto: UpdateCocktailDto,
+  ) {
     return this.cocktailsService.update(+id, updateCocktailDto);
   }
 
