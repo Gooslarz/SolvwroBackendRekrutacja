@@ -10,7 +10,6 @@ import {
 import { IngredientsService } from './ingredients.service';
 import { CreateIngredientDto } from './dto/create-ingredient.dto';
 import { UpdateIngredientDto } from './dto/update-ingredient.dto';
-import * as fs from 'node:fs';
 
 @Controller('ingredients')
 export class IngredientsController {

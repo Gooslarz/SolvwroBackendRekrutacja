@@ -2,7 +2,6 @@ import { Injectable } from '@nestjs/common';
 import { CreateIngredientDto } from './dto/create-ingredient.dto';
 import { UpdateIngredientDto } from './dto/update-ingredient.dto';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Cocktail } from '../cocktails/entities/cocktail.entity';
 import { Repository } from 'typeorm';
 import { Ingredient } from './entities/ingredient.entity';
 import * as fs from 'node:fs';
