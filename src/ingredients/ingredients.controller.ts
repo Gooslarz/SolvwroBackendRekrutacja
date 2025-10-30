@@ -17,7 +17,7 @@ export class IngredientsController {
 
   @Post('/create')
   create(@Body() createIngredientDto: CreateIngredientDto) {
-      return this.ingredientsService.create(createIngredientDto);
+    return this.ingredientsService.create(createIngredientDto);
   }
 
   @Get()
