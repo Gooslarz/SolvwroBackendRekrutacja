@@ -3,7 +3,6 @@ import { IngredientsService } from './ingredients.service';
 import { Repository } from 'typeorm';
 import { Ingredient } from './entities/ingredient.entity';
 import { getRepositoryToken } from '@nestjs/typeorm';
-import * as fs from 'node:fs';
 
 describe('IngredientsService', () => {
   let service: IngredientsService;

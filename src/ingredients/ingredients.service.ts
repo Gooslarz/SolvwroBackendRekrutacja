@@ -18,8 +18,8 @@ export class IngredientsService {
     ingredient.name = createIngredientDto.name;
     ingredient.description = createIngredientDto.description;
     ingredient.isAlcohol = createIngredientDto.isAlcohol;
-    const ingredientImage = fs.readFileSync(createIngredientDto.image);
-    const blob = Buffer.from(ingredientImage).toString('base64');
+    const ingredientImage = fs.readFileSync(createIngredientDto.image);                                  //in real world, should probably be just a link to a server where the image is stored
+    const blob = Buffer.from(ingredientImage).toString('base64');                                       //should be decoded back when we want to display the image
     ingredient.image = blob;
     return await this.ingredientRepository.save(ingredient);
   }
