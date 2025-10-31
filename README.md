@@ -1,7 +1,7 @@
 
 # Table of contents
 1. [Setup](#Setup)
-2. [Running the application](#Running the application)
+2. [Running the application](#Running)
 3. [Usage](#Usage)
 4. [Database](#Database)
 
@@ -15,7 +15,7 @@
  ```
 - This project uses postgresql database. The database connection should be configured in the app.module.ts file.
 
-# Running the application
+# Running
 ```js
 npm run start
 ```
@@ -37,7 +37,7 @@ which should be followed by the body with parameters for creation:
 ```
 In the ingredients the first value should be the ingredient_id, and the second is value (in milliliter)
 
-To get all of the cocktails:
+To get all the cocktails:
 ```
 [GET]: localhost:3000/cocktails
 ```
